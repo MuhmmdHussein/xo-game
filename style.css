@@ -26,6 +26,21 @@ h1 {
   margin-bottom: 0.5rem;
 }
 
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.score-box {
+  background-color: #f1f5f9;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
 .status {
   margin-bottom: 1.25rem;
   font-weight: bold;
