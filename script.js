@@ -11,16 +11,22 @@ function switchPlayer() {
   statusText.textContent = `Player ${currentPlayer}'s turn`;
 }
 
+function placeMark(cell, index) {
+  board[index] = currentPlayer;
+  cell.textContent = currentPlayer;
+  cell.classList.add(currentPlayer === "X" ? "mark-x" : "mark-o");
+  cell.disabled = true;
+}
+
 function handleCellClick(event) {
   const cell = event.target;
   const index = Number(cell.dataset.index);
 
-  if (!gameActive || board[index] !== null) {
+  if (!gameActive || board[index] !== null || cell.disabled) {
     return;
   }
 
-  board[index] = currentPlayer;
-  cell.textContent = currentPlayer;
+  placeMark(cell, index);
   switchPlayer();
 }
 
