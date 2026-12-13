@@ -18,6 +18,19 @@ function placeMark(cell, index) {
   cell.disabled = true;
 }
 
+function resetBoard() {
+  board = Array(9).fill(null);
+  currentPlayer = "X";
+  gameActive = true;
+  statusText.textContent = "Player X's turn";
+
+  cells.forEach((cell) => {
+    cell.textContent = "";
+    cell.disabled = false;
+    cell.classList.remove("mark-x", "mark-o", "winning");
+  });
+}
+
 function handleCellClick(event) {
   const cell = event.target;
   const index = Number(cell.dataset.index);
@@ -33,3 +46,5 @@ function handleCellClick(event) {
 cells.forEach((cell) => {
   cell.addEventListener("click", handleCellClick);
 });
+
+restartBtn.addEventListener("click", resetBoard);
