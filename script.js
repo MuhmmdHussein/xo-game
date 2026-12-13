@@ -38,6 +38,12 @@ function findWinningLine() {
   return null;
 }
 
+function highlightWinner(winLine) {
+  winLine.forEach((index) => {
+    cells[index].classList.add("winning");
+  });
+}
+
 function resetBoard() {
   board = Array(9).fill(null);
   currentPlayer = "X";
@@ -63,6 +69,7 @@ function handleCellClick(event) {
 
   const winLine = findWinningLine();
   if (winLine) {
+    highlightWinner(winLine);
     statusText.textContent = `Player ${currentPlayer} wins!`;
     gameActive = false;
     return;
