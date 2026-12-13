@@ -44,6 +44,10 @@ function highlightWinner(winLine) {
   });
 }
 
+function isDraw() {
+  return board.every((cell) => cell !== null);
+}
+
 function resetBoard() {
   board = Array(9).fill(null);
   currentPlayer = "X";
@@ -71,6 +75,12 @@ function handleCellClick(event) {
   if (winLine) {
     highlightWinner(winLine);
     statusText.textContent = `Player ${currentPlayer} wins!`;
+    gameActive = false;
+    return;
+  }
+
+  if (isDraw()) {
+    statusText.textContent = "It's a draw!";
     gameActive = false;
     return;
   }
