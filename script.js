@@ -1,6 +1,9 @@
 ﻿const cells = document.querySelectorAll(".cell");
 const statusText = document.getElementById("status");
 const restartBtn = document.getElementById("restart-btn");
+const scoreXEl = document.getElementById("score-x");
+const scoreOEl = document.getElementById("score-o");
+const scoreDrawsEl = document.getElementById("score-draws");
 
 const WINNING_LINES = [
   [0, 1, 2],
@@ -16,6 +19,13 @@ const WINNING_LINES = [
 let board = Array(9).fill(null);
 let currentPlayer = "X";
 let gameActive = true;
+let scores = { X: 0, O: 0, draws: 0 };
+
+function updateScoreboard() {
+  scoreXEl.textContent = scores.X;
+  scoreOEl.textContent = scores.O;
+  scoreDrawsEl.textContent = scores.draws;
+}
 
 function switchPlayer() {
   currentPlayer = currentPlayer === "X" ? "O" : "X";
@@ -74,12 +84,16 @@ function handleCellClick(event) {
   const winLine = findWinningLine();
   if (winLine) {
     highlightWinner(winLine);
+    scores[currentPlayer] += 1;
+    updateScoreboard();
     statusText.textContent = `Player ${currentPlayer} wins!`;
     gameActive = false;
     return;
   }
 
   if (isDraw()) {
+    scores.draws += 1;
+    updateScoreboard();
     statusText.textContent = "It's a draw!";
     gameActive = false;
     return;
